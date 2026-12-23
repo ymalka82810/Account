@@ -11,7 +11,7 @@ import { getJoinPending } from '../../lib/joinPending.js';
 import { isNativeApp } from '../../lib/updater.js';
 
 // כתובת האתר הציבורי. באפליקציית האנדרואיד location.origin הוא כתובת פנימית (localhost) שלא נפתחת אצל ההורה.
-const SITE_URL = 'https://ymalka82810.github.io/Account/';
+const SITE_URL = 'https://malka-account.web.app/';
 
 export default function Join({ current }) {
   const fam = state.fam;

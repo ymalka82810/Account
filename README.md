@@ -62,7 +62,7 @@ npx convex dev        # מתחבר לחשבון Convex, יוצר פרויקט ו
 ```
 1. את הכתובת שמודפסת (`https://....convex.cloud`) מדביקים ב-`public/config.js` בשורה `window.CONVEX_URL`.
 2. לפריסה קבועה: `npx convex deploy` בפעם הראשונה, ובקובץ `public/config.js` שמים את כתובת ה-production.
-3. ב-GitHub: Settings > Pages > Source: **GitHub Actions**. אחרי זה כל push ל-`main` בונה ופורס את האתר (`.github/workflows/pages-deploy.yml`).
+3. כל push ל-`main` בונה ופורס את האתר ל-Firebase Hosting, https://malka-account.web.app (`.github/workflows/firebase-site.yml`), בלי מפתח של גוגל בגיטהאב (Workload Identity Federation). הכתובת הקודמת, https://ymalka82810.github.io/Account/, מתפרסמת במקביל (`.github/workflows/pages-deploy.yml`), כי הפנקס האישי ומפתחות ההורים שמורים בדפדפן לפי כתובת.
 4. השרת (Convex) נפרס אוטומטית בכל push ל-`main` שנוגע ב-`convex/` או ב-`package.json` (`.github/workflows/convex-deploy.yml`). הוא דורש את הסוד `CONVEX_DEPLOY_KEY` ב-GitHub. לכן אין צורך להריץ `npm run deploy` ידנית.
 
 פיתוח מקומי: `npm run web:dev` (Vite) ובמקביל `npm run dev` (Convex). בנייה: `npm run build`.
@@ -90,7 +90,7 @@ npx convex dev        # מתחבר לחשבון Convex, יוצר פרויקט ו
 
 ## אימות ביומטרי לשינוי תפקיד
 שינוי תפקיד (וגם הוספת בן משפחה ישר בתור נער/ה או הורה) מאושר בטביעת אצבע או בזיהוי פנים של ההורה, והשרת בודק זאת (`convex/biometric.ts`), לא רק הממשק:
-- **באתר:** WebAuthn עם המאמת של המכשיר (`userVerification: required`). השרת בודק חתימה, אתגר חד-פעמי שקשור בדיוק לשינוי, מקור (`https://ymalka82810.github.io`) ודגל "משתמש אומת".
+- **באתר:** WebAuthn עם המאמת של המכשיר (`userVerification: required`). השרת בודק חתימה, אתגר חד-פעמי שקשור בדיוק לשינוי, מקור (`https://malka-account.web.app` או הכתובת הקודמת `https://ymalka82810.github.io`) ודגל "משתמש אומת".
 - **באפליקציה (APK):** הפלאגין `android-plugin/BiometricAuthPlugin.java` מציג BiometricPrompt שמאפשר זיהוי פנים או טביעת אצבע (`BIOMETRIC_WEAK`, כי זיהוי הפנים ברוב מכשירי האנדרואיד מסווג כ"חלש"), ואחרי הצלחה חותם על האתגר עם מפתח Keystore שלא יוצא מהאפליקציה.
 - רישום מכשיר חדש נעשה פעם אחת לכל מכשיר ודורש את הקוד הסודי של ההורה.
 - טביעת האצבע עצמה לא יוצאת מהמכשיר. בשרת נשמר רק מפתח ציבורי.

@@ -25,8 +25,9 @@ import { alertLock } from "./alerts";
 
 const CHALLENGE_MS = 3 * 60 * 1000;
 
-// מקורות מותרים ל-WebAuthn: האתר ב-GitHub Pages ופיתוח מקומי.
-const ALLOWED_ORIGINS = ["https://ymalka82810.github.io"];
+// מקורות מותרים ל-WebAuthn: האתר ב-Firebase Hosting, הכתובת הקודמת שלו ב-GitHub Pages, ופיתוח מקומי.
+// מפתח שנרשם בכתובת אחת לא עובד באחרת (כך עובד WebAuthn), ולכן הורה שעובר כתובת מקשר את הדפדפן מחדש.
+const ALLOWED_ORIGINS = ["https://malka-account.web.app", "https://ymalka82810.github.io"];
 const originAllowed = (o: string) => ALLOWED_ORIGINS.includes(o) || /^http:\/\/localhost(:\d+)?$/.test(o);
 
 // ---------- עזרי קידוד ----------
