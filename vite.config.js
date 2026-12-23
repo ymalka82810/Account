@@ -17,8 +17,9 @@ const convexGeneratedStub = {
   },
 };
 
-// בפריסה ל-GitHub Pages הכתובת היא ymalka82810.github.io/Account/,
-// אז כל הנתיבים היחסיים (JS, CSS, קבצים) צריכים את התחילית הזו.
+// האתר יושב בשורש הכתובת malka-account.web.app (Firebase Hosting), והבנייה שלו קובעת SITE_BASE=/.
+// בפריסה המקבילה ל-GitHub Pages הכתובת היא ymalka82810.github.io/Account/, ושם כל הנתיבים
+// היחסיים (JS, CSS, קבצים) צריכים את התחילית הזו (ברירת המחדל של build).
 // בפיתוח מקומי (npm run dev) זה נשאר '/'.
 // מזהה הבנייה שמוצג באתר ב"החשבון שלי" > גרסה: תאריך הבנייה ו-7 התווים הראשונים של הקומיט.
 // (באפליקציה מוצג versionName של ה-APK.)
@@ -42,7 +43,7 @@ export default defineConfig(({ command }) => ({
     },
   },
   // בבניית APK (APK_BUILD=1) הקבצים נטענים מתוך האפליקציה, אז נתיב יחסי.
-  base: process.env.APK_BUILD ? './' : command === 'build' ? '/Account/' : '/',
+  base: process.env.APK_BUILD ? './' : command === 'build' ? (process.env.SITE_BASE || '/Account/') : '/',
   build: {
     outDir: 'dist',
   },

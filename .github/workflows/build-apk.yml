@@ -118,16 +118,18 @@ jobs:
           # רטט כשסכום משתנה (navigator.vibrate ב-WebView דורש את ההרשאה)
           sed -i 's#<application#<uses-permission android:name="android.permission.VIBRATE" />\n    <application#' $MANIFEST
           grep -q android.permission.VIBRATE $MANIFEST
-          # Android App Links: קישור ymalka82810.github.io/Account/... נפתח באפליקציה (assetlinks.json בריפו ymalka82810.github.io)
+          # Android App Links: קישור לאתר נפתח באפליקציה. malka-account.web.app (public/.well-known/assetlinks.json),
+          # והכתובת הקודמת ymalka82810.github.io/Account/... (assetlinks.json בריפו ymalka82810.github.io)
           python3 - <<'PY'
           p = 'android/app/src/main/AndroidManifest.xml'
           s = open(p, encoding='utf-8').read()
-          f = ('        <intent-filter android:autoVerify="true">\n'
+          link = lambda data: ('        <intent-filter android:autoVerify="true">\n'
                '            <action android:name="android.intent.action.VIEW" />\n'
                '            <category android:name="android.intent.category.DEFAULT" />\n'
                '            <category android:name="android.intent.category.BROWSABLE" />\n'
-               '            <data android:scheme="https" android:host="ymalka82810.github.io" android:pathPrefix="/Account" />\n'
+               '            <data android:scheme="https" ' + data + ' />\n'
                '        </intent-filter>\n')
+          f = link('android:host="malka-account.web.app"') + link('android:host="ymalka82810.github.io" android:pathPrefix="/Account"')
           i = s.index('</activity>')
           open(p, 'w', encoding='utf-8').write(s[:i] + f + '        ' + s[i:])
           PY

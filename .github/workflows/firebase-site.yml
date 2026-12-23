@@ -1,0 +1,49 @@
+name: Deploy site to Firebase Hosting
+
+# פרסום האתר ל-Firebase Hosting (פרויקט malka-apps, האתר ב-firebase.json): https://malka-account.web.app
+# בלי מפתח שמור: גוגל סומכת ישירות על ההרצות של המאגר הזה מ-main (Workload Identity Federation), ונותנת להן לפעול
+# בשם github-hosting@malka-apps, חשבון שיכול רק לפרסם אתרים.
+# הכתובת הקודמת (pages-deploy.yml) ממשיכה להתפרסם במקביל: הפנקס האישי ומפתחות ההורים שמורים בדפדפן לפי כתובת.
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write
+
+concurrency:
+  group: firebase-site
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    # רק מ-main, גם בהפעלה ידנית
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+        env:
+          SITE_BASE: /
+
+      - id: auth
+        uses: google-github-actions/auth@v2
+        with:
+          workload_identity_provider: projects/141711225817/locations/global/workloadIdentityPools/github/providers/repos
+          service_account: github-hosting@malka-apps.iam.gserviceaccount.com
+
+      - name: Deploy to Firebase Hosting
+        run: |
+          SITE=$(jq -r .hosting.site firebase.json)
+          npx --yes firebase-tools@16 hosting:sites:get "$SITE" --project malka-apps --non-interactive >/dev/null 2>&1 \
+            || npx --yes firebase-tools@16 hosting:sites:create "$SITE" --project malka-apps --non-interactive
+          npx --yes firebase-tools@16 deploy --only hosting --project malka-apps --non-interactive
+          echo "### https://$SITE.web.app" >> "$GITHUB_STEP_SUMMARY"

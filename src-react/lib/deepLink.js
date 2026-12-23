@@ -1,6 +1,6 @@
 import { isNativeApp } from './updater.js';
 
-// קישורי Android App Links: קישור לאתר (ymalka82810.github.io/Account/#manage) נפתח באפליקציה במקום בדפדפן.
+// קישורי Android App Links: קישור לאתר (malka-account.web.app/#manage, או הכתובת הקודמת ymalka82810.github.io/Account/#manage) נפתח באפליקציה במקום בדפדפן.
 // האפליקציה טוענת את האתר מהמכשיר, אז כאן לוקחים מהקישור רק את הלשונית (#manage) וקובעים אותה בכתובת הפנימית.
 // נשלח למשל מבקשת הצטרפות בוואטסאפ, כדי שההורה ינחת ישר איפה שמאשרים.
 const TABS = ['home', 'friends', 'history', 'family', 'manage'];
